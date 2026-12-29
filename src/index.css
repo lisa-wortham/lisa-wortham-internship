@@ -10,3 +10,107 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+#section-collections .collection-slide {
+  padding: 0 8px;
+}
+
+#section-collections .slick-prev:before,
+#section-collections .slick-next:before {
+  color:#333;
+  font-size: 24px;
+}
+
+#section-collections .slick-prev,
+#section-collections .slick-next {
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  #section-collections .slick-prev,
+  #section-collections .slick-next {
+    top: 35%;
+    width: 36px;
+    height:36px;
+    background: white;
+    border-radius: 50%;
+    z-index: 5;
+  }
+  #section-collections .slick-prev {
+    left: 16px;
+   
+  }
+  #section-collections .slick-next {
+    right: 16px;
+  
+  }
+}
+
+/* Hot Collections Skeleton Loading */
+
+.collection-skeleton-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.collection-skeleton-card  {
+ flex: 1;
+ min-width: 0;
+ border: 1px solid #eee;
+ border-radius: 8px;
+ overflow: hidden;
+ background-color: #fff;
+}
+
+.collection-skeleton-card .skeleton-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #e5e7eb;
+}
+
+.collection-skeleton-card .skeleton-title  {
+  width: 60%;
+  height: 16px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  margin: 10px auto;
+}
+
+.collection-skeleton-card .skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  margin: 10px auto;
+}
+
+.collection-skeleton-card .skeleton-code {
+  width: 35%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  margin: 10px auto;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.collection-skeleton-card {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.collection-skeleton-card {
+  animation: none;
+}
+}
+
